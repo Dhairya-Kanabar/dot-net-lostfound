@@ -1,0 +1,100 @@
+@model IEnumerable<LostAndFoundSystem.Models.Claim>
+@{
+    ViewData["Title"] = "Verify Claims";
+}
+
+<h2>Verify Claims</h2>
+<p class="text-muted">Review and approve/reject claims. Approved claims will mark items as returned.</p>
+<hr />
+
+@if (Model.Any())
+{
+    foreach (var claim in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    Claim by @claim.User?.FullName
+                    @if (claim.LostItem != null)
+                    {
+                        <span class="badge bg-primary">Lost Item</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Found Item</span>
+                    }
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h6>Claimant Information</h6>
+                        <p class="mb-2">
+                            <strong>Name:</strong> @claim.User?.FullName<br />
+                            <strong>Email:</strong> @claim.User?.Email<br />
+                            @if (!string.IsNullOrEmpty(claim.User?.PhoneNumber))
+                            {
+                                <text><strong>Phone:</strong> @claim.User.PhoneNumber<br /></text>
+                            }
+                            <strong>Claim Date:</strong> @claim.ClaimDate.ToString("MMMM dd, yyyy")
+                        </p>
+                        
+                        <h6>Claim Message</h6>
+                        <p class="alert alert-light">@claim.Message</p>
+                        
+                        <h6>Item Details</h6>
+                        @if (claim.LostItem != null)
+                        {
+                            <p class="mb-2">
+                                <strong>Item:</strong> @claim.LostItem.Name<br />
+                                <strong>Category:</strong> @claim.LostItem.Category?.Name<br />
+                                <strong>Location:</strong> @claim.LostItem.Location<br />
+                                <strong>Date Lost:</strong> @claim.LostItem.DateLost.ToString("MMM dd, yyyy")<br />
+                                <strong>Reported By:</strong> @claim.LostItem.User?.FullName
+                            </p>
+                        }
+                        else if (claim.FoundItem != null)
+                        {
+                            <p class="mb-2">
+                                <strong>Item:</strong> @claim.FoundItem.Name<br />
+                                <strong>Category:</strong> @claim.FoundItem.Category?.Name<br />
+                                <strong>Location:</strong> @claim.FoundItem.Location<br />
+                                <strong>Date Found:</strong> @claim.FoundItem.DateFound.ToString("MMM dd, yyyy")<br />
+                                <strong>Reported By:</strong> @claim.FoundItem.User?.FullName
+                            </p>
+                        }
+                        
+                        <form method="post">
+                            <div class="input-group mb-2" style="max-width: 500px;">
+                                <input type="text" name="adminNotes" class="form-control" placeholder="Add review notes (optional)">
+                            </div>
+                            <button type="submit" asp-action="ApproveClaim" asp-route-id="@claim.Id" class="btn btn-success me-2" onclick="return confirm('Approve this claim? The item will be marked as returned.')">
+                                <i class="bi bi-check-circle"></i> Approve Claim
+                            </button>
+                            <button type="submit" asp-action="RejectClaim" asp-route-id="@claim.Id" class="btn btn-danger" onclick="return confirm('Reject this claim?')">
+                                <i class="bi bi-x-circle"></i> Reject Claim
+                            </button>
+                        </form>
+                    </div>
+                    <div class="col-md-4">
+                        @if (claim.LostItem != null && !string.IsNullOrEmpty(claim.LostItem.ImagePath))
+                        {
+                            <img src="@claim.LostItem.ImagePath" class="img-fluid" alt="@claim.LostItem.Name">
+                        }
+                        else if (claim.FoundItem != null && !string.IsNullOrEmpty(claim.FoundItem.ImagePath))
+                        {
+                            <img src="@claim.FoundItem.ImagePath" class="img-fluid" alt="@claim.FoundItem.Name">
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-info">
+        <h5>No pending claims</h5>
+        <p>All claims have been reviewed!</p>
+    </div>
+}

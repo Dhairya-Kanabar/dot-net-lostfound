@@ -1,0 +1,211 @@
+@model LostAndFoundSystem.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2>Admin Dashboard</h2>
+<hr />
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card border-primary text-center">
+            <div class="card-body">
+                <h3 class="text-primary">@Model.TotalLostItems</h3>
+                <p class="card-text">Total Lost Items</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-success text-center">
+            <div class="card-body">
+                <h3 class="text-success">@Model.TotalFoundItems</h3>
+                <p class="card-text">Total Found Items</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-info text-center">
+            <div class="card-body">
+                <h3 class="text-info">@Model.TotalReturnedItems</h3>
+                <p class="card-text">Items Returned</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-warning text-center">
+            <div class="card-body">
+                <h3 class="text-warning">@Model.PendingApprovals</h3>
+                <p class="card-text">Pending Approvals</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card border-danger text-center">
+            <div class="card-body">
+                <h3 class="text-danger">@Model.PendingClaims</h3>
+                <p class="card-text">Pending Claims</p>
+                <a asp-action="VerifyClaims" class="btn btn-sm btn-danger">Review Claims</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-secondary text-center">
+            <div class="card-body">
+                <h3 class="text-secondary">@Model.TotalUsers</h3>
+                <p class="card-text">Total Users</p>
+                <a asp-action="ManageUsers" class="btn btn-sm btn-secondary">Manage Users</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-dark text-center">
+            <div class="card-body">
+                <h3 class="text-dark">@Model.TotalCategories</h3>
+                <p class="card-text">Categories</p>
+                <a asp-action="ManageCategories" class="btn btn-sm btn-dark">Manage Categories</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a asp-action="VerifyLostItems" class="btn btn-primary me-2">Verify Lost Items</a>
+                <a asp-action="VerifyFoundItems" class="btn btn-success me-2">Verify Found Items</a>
+                <a asp-action="VerifyClaims" class="btn btn-warning me-2">Verify Claims</a>
+                <a asp-action="ManageUsers" class="btn btn-secondary me-2">Manage Users</a>
+                <a asp-action="ManageCategories" class="btn btn-dark">Manage Categories</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Lost Items -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h4>Recent Lost Items</h4>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>User</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.RecentLostItems)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Category?.Name</td>
+                            <td>@item.User?.FullName</td>
+                            <td>@item.CreatedDate.ToString("MMM dd")</td>
+                            <td><span class="badge bg-@(item.Status == "Approved" ? "success" : item.Status == "Pending" ? "warning" : "danger")">@item.Status</span></td>
+                            <td><a asp-controller="LostItems" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">View</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Found Items -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h4>Recent Found Items</h4>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>User</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.RecentFoundItems)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Category?.Name</td>
+                            <td>@item.User?.FullName</td>
+                            <td>@item.CreatedDate.ToString("MMM dd")</td>
+                            <td><span class="badge bg-@(item.Status == "Approved" ? "success" : item.Status == "Pending" ? "warning" : "danger")">@item.Status</span></td>
+                            <td><a asp-controller="FoundItems" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">View</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Claims -->
+<div class="row">
+    <div class="col-md-12">
+        <h4>Recent Claims</h4>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Claimant</th>
+                        <th>Item</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var claim in Model.RecentClaims)
+                    {
+                        <tr>
+                            <td>@claim.User?.FullName</td>
+                            <td>
+                                @if (claim.LostItem != null)
+                                {
+                                    @claim.LostItem.Name
+                                }
+                                else if (claim.FoundItem != null)
+                                {
+                                    @claim.FoundItem.Name
+                                }
+                            </td>
+                            <td>
+                                @if (claim.LostItem != null)
+                                {
+                                    <span class="badge bg-primary">Lost</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Found</span>
+                                }
+                            </td>
+                            <td>@claim.ClaimDate.ToString("MMM dd")</td>
+                            <td><span class="badge bg-@(claim.Status == "Approved" ? "success" : claim.Status == "Pending" ? "warning" : "danger")">@claim.Status</span></td>
+                            <td><a asp-controller="Claims" asp-action="Details" asp-route-id="@claim.Id" class="btn btn-sm btn-info">View</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

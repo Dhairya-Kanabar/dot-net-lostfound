@@ -1,0 +1,113 @@
+@model LostAndFoundSystem.Models.Claim
+@{
+    ViewData["Title"] = "Claim Details";
+}
+
+<h2>Claim Details</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Claim Information</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Claimed By</dt>
+                    <dd class="col-sm-9">
+                        @Model.User?.FullName
+                        <br />
+                        <small class="text-muted">@Model.User?.Email</small>
+                    </dd>
+                    
+                    <dt class="col-sm-3">Item Type</dt>
+                    <dd class="col-sm-9">
+                        @if (Model.LostItem != null)
+                        {
+                            <span class="badge bg-primary">Lost Item</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Found Item</span>
+                        }
+                    </dd>
+                    
+                    <dt class="col-sm-3">Message</dt>
+                    <dd class="col-sm-9">@Model.Message</dd>
+                    
+                    <dt class="col-sm-3">Claim Date</dt>
+                    <dd class="col-sm-9">@Model.ClaimDate.ToString("MMMM dd, yyyy")</dd>
+                    
+                    <dt class="col-sm-3">Status</dt>
+                    <dd class="col-sm-9">
+                        @if (Model.Status == "Approved")
+                        {
+                            <span class="badge bg-success">Approved</span>
+                        }
+                        else if (Model.Status == "Pending")
+                        {
+                            <span class="badge bg-warning text-dark">Pending Review</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Rejected</span>
+                        }
+                    </dd>
+                    
+                    @if (Model.ReviewedDate.HasValue)
+                    {
+                        <dt class="col-sm-3">Reviewed Date</dt>
+                        <dd class="col-sm-9">@Model.ReviewedDate.Value.ToString("MMMM dd, yyyy")</dd>
+                    }
+                    
+                    @if (!string.IsNullOrEmpty(Model.AdminNotes))
+                    {
+                        <dt class="col-sm-3">Admin Notes</dt>
+                        <dd class="col-sm-9">
+                            <div class="alert alert-info">@Model.AdminNotes</div>
+                        </dd>
+                    }
+                </dl>
+            </div>
+        </div>
+        
+        <div class="mt-3">
+            <a asp-action="MyClaims" class="btn btn-secondary">Back to My Claims</a>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Item Details</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.LostItem != null)
+                {
+                    <h6>@Model.LostItem.Name</h6>
+                    @if (!string.IsNullOrEmpty(Model.LostItem.ImagePath))
+                    {
+                        <img src="@Model.LostItem.ImagePath" class="img-fluid mb-2" alt="@Model.LostItem.Name">
+                    }
+                    <p class="mb-1"><strong>Category:</strong> @Model.LostItem.Category?.Name</p>
+                    <p class="mb-1"><strong>Location:</strong> @Model.LostItem.Location</p>
+                    <p class="mb-1"><strong>Date:</strong> @Model.LostItem.DateLost.ToString("MMM dd, yyyy")</p>
+                    <a asp-controller="LostItems" asp-action="Details" asp-route-id="@Model.LostItem.Id" class="btn btn-sm btn-primary mt-2">View Item</a>
+                }
+                else if (Model.FoundItem != null)
+                {
+                    <h6>@Model.FoundItem.Name</h6>
+                    @if (!string.IsNullOrEmpty(Model.FoundItem.ImagePath))
+                    {
+                        <img src="@Model.FoundItem.ImagePath" class="img-fluid mb-2" alt="@Model.FoundItem.Name">
+                    }
+                    <p class="mb-1"><strong>Category:</strong> @Model.FoundItem.Category?.Name</p>
+                    <p class="mb-1"><strong>Location:</strong> @Model.FoundItem.Location</p>
+                    <p class="mb-1"><strong>Date:</strong> @Model.FoundItem.DateFound.ToString("MMM dd, yyyy")</p>
+                    <a asp-controller="FoundItems" asp-action="Details" asp-route-id="@Model.FoundItem.Id" class="btn btn-sm btn-success mt-2">View Item</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

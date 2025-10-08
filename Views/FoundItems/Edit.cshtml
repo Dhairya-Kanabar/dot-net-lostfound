@@ -1,0 +1,82 @@
+@model LostAndFoundSystem.Models.ViewModels.FoundItemViewModel
+@{
+    ViewData["Title"] = "Edit Found Item";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2>Edit Found Item</h2>
+        <hr />
+        
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ImagePath" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="CategoryId" class="form-label"></label>
+                        <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories"></select>
+                        <span asp-validation-for="CategoryId" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="DateFound" class="form-label"></label>
+                        <input asp-for="DateFound" class="form-control" type="date" />
+                        <span asp-validation-for="DateFound" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Location" class="form-label"></label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+            
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <div class="form-group mb-3">
+                    <label class="form-label">Current Image</label>
+                    <div>
+                        <img src="@Model.ImagePath" alt="Current" style="max-width: 200px; max-height: 200px;" class="img-thumbnail">
+                    </div>
+                </div>
+            }
+            
+            <div class="form-group mb-3">
+                <label asp-for="ImageFile" class="form-label"></label>
+                <input asp-for="ImageFile" class="form-control" type="file" accept="image/*" />
+                <span asp-validation-for="ImageFile" class="text-danger"></span>
+                <small class="form-text text-muted">Upload a new image to replace the existing one (optional)</small>
+            </div>
+            
+            <div class="alert alert-warning">
+                <strong>Note:</strong> After editing, your item will need admin approval again.
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-success">Save Changes</button>
+                <a asp-action="MyItems" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,157 @@
+is_global = true
+build_property.TargetFramework = net9.0
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = LostAndFoundSystem
+build_property.RootNamespace = LostAndFoundSystem
+build_property.ProjectDir = C:\Users\dhair\OneDrive\Desktop\Microsoft dotnet\Mini Project\LostAndFoundSystem\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\dhair\OneDrive\Desktop\Microsoft dotnet\Mini Project\LostAndFoundSystem
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Areas/Identity/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Account/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxQcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Admin/CreateCategory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlQ2F0ZWdvcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Admin/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Admin/EditCategory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdENhdGVnb3J5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Admin/ManageCategories.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cTWFuYWdlQ2F0ZWdvcmllcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Admin/ManageUsers.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cTWFuYWdlVXNlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Admin/VerifyClaims.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVmVyaWZ5Q2xhaW1zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Admin/VerifyFoundItems.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVmVyaWZ5Rm91bmRJdGVtcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Admin/VerifyLostItems.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVmVyaWZ5TG9zdEl0ZW1zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Claims/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xhaW1zXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Claims/MyClaims.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xhaW1zXE15Q2xhaW1zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/FoundItems/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRm91bmRJdGVtc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/FoundItems/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRm91bmRJdGVtc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/FoundItems/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRm91bmRJdGVtc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/FoundItems/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRm91bmRJdGVtc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/FoundItems/MyItems.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRm91bmRJdGVtc1xNeUl0ZW1zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/LostItems/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9zdEl0ZW1zXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/LostItems/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9zdEl0ZW1zXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/LostItems/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9zdEl0ZW1zXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/LostItems/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9zdEl0ZW1zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/LostItems/MyItems.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9zdEl0ZW1zXE15SXRlbXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Shared/_LoginPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Mb2dpblBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/dhair/OneDrive/Desktop/Microsoft dotnet/Mini Project/LostAndFoundSystem/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-ojacnbr3r9

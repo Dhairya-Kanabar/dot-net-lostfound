@@ -1,0 +1,41 @@
+@model LostAndFoundSystem.Models.ApplicationUser
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h2>My Profile</h2>
+        <hr />
+        
+        <div class="card">
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Full Name</dt>
+                    <dd class="col-sm-9">@Model.FullName</dd>
+                    
+                    <dt class="col-sm-3">Email</dt>
+                    <dd class="col-sm-9">@Model.Email</dd>
+                    
+                    <dt class="col-sm-3">User Type</dt>
+                    <dd class="col-sm-9">@Model.UserType</dd>
+                    
+                    <dt class="col-sm-3">Department</dt>
+                    <dd class="col-sm-9">@(Model.Department ?? "Not specified")</dd>
+                    
+                    <dt class="col-sm-3">Phone Number</dt>
+                    <dd class="col-sm-9">@(Model.PhoneNumber ?? "Not specified")</dd>
+                    
+                    <dt class="col-sm-3">Member Since</dt>
+                    <dd class="col-sm-9">@Model.CreatedDate.ToString("MMMM dd, yyyy")</dd>
+                </dl>
+            </div>
+        </div>
+        
+        <div class="mt-3">
+            <a asp-controller="LostItems" asp-action="MyItems" class="btn btn-primary">My Lost Items</a>
+            <a asp-controller="FoundItems" asp-action="MyItems" class="btn btn-success">My Found Items</a>
+            <a asp-controller="Claims" asp-action="MyClaims" class="btn btn-info">My Claims</a>
+        </div>
+    </div>
+</div>

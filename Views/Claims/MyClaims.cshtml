@@ -1,0 +1,93 @@
+@model IEnumerable<LostAndFoundSystem.Models.Claim>
+@{
+    ViewData["Title"] = "My Claims";
+}
+
+<h2>My Claims</h2>
+<hr />
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Item</th>
+                <th>Type</th>
+                <th>Message</th>
+                <th>Claim Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                @foreach (var claim in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (claim.LostItem != null)
+                            {
+                                <strong>@claim.LostItem.Name</strong>
+                                <br />
+                                <small class="text-muted">@claim.LostItem.Category?.Name</small>
+                            }
+                            else if (claim.FoundItem != null)
+                            {
+                                <strong>@claim.FoundItem.Name</strong>
+                                <br />
+                                <small class="text-muted">@claim.FoundItem.Category?.Name</small>
+                            }
+                        </td>
+                        <td>
+                            @if (claim.LostItem != null)
+                            {
+                                <span class="badge bg-primary">Lost Item</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Found Item</span>
+                            }
+                        </td>
+                        <td>@claim.Message</td>
+                        <td>@claim.ClaimDate.ToString("MMM dd, yyyy")</td>
+                        <td>
+                            @if (claim.Status == "Approved")
+                            {
+                                <span class="badge bg-success">Approved</span>
+                            }
+                            else if (claim.Status == "Pending")
+                            {
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Rejected</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a asp-action="Details" asp-route-id="@claim.Id" class="btn btn-sm btn-info">Details</a>
+                                @if (claim.Status == "Pending")
+                                {
+                                    <form asp-action="Delete" asp-route-id="@claim.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to cancel this claim?')">Cancel</button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">
+                        <p class="text-muted my-3">You haven't submitted any claims yet.</p>
+                        <a asp-controller="LostItems" asp-action="Index" class="btn btn-primary me-2">Browse Lost Items</a>
+                        <a asp-controller="FoundItems" asp-action="Index" class="btn btn-success">Browse Found Items</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
